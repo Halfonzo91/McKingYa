@@ -2,4 +2,5 @@
   <Project Path="McKingYa.Api/McKingYa.Api.csproj" />
   <Project Path="McKingYa.Persistencia/McKingYa.Persistencia.csproj" />
   <Project Path="McKingYa.Servicios/McKingYa.Servicios.csproj" />
+  <Project Path="McKingYa.Persistencia.Tests/McKingYa.Persistencia.Tests.csproj" />
 </Solution>

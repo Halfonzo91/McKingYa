@@ -28,3 +28,19 @@ Bitácora de Desarrollo – Proyecto McKingYa
     Objetivos de la jornada:
 
        Se desarrolló la base de datos del proyecto McKingYa en MySQL, incluyendo la creación de tablas, relaciones, procedimientos almacenados, vistas y datos de prueba, garantizando la integridad y consistencia de la información.
+
+    Etapa 2: Persistencia con Dapper
+
+    Fecha: 14/12/2026
+
+    - Se implementó la capa McKingYa.Persistencia: interfaces y repositorios Dapper (Cliente, Cadena, Categoria, Item y Pedido) con apertura de conexiones centralizada en RepositorioBase (MySqlConnector) y la cadena de conexión recibida desde la configuración.
+    - Las lecturas utilizan tablas y vistas parametrizadas (menú con búsqueda por nombre y filtro por categoría; consultas de administración con registros inactivos) y las escrituras llaman a los procedimientos almacenados de la Etapa 1. El registro de pedidos es atómico: el responsable del commit/rollback es sp_registrar_pedido.
+    - Se crearon las pruebas de integración McKingYa.Persistencia.Tests (6/6 correctas con dotnet test): lectura de catálogo, creación/edición de cadena, categoría, producto y combo, registro de pedido completo y rollback sin filas parciales ante un ítem inválido.
+
+    Etapa 3 (primera mitad): Servicios de aplicación
+
+    Fecha: 14/12/2026
+
+    - Se implementó la capa McKingYa.Servicios con sus modelos de entrada y salida: CatalogoServicio (reglas de cadenas, categorías, productos y combos; menú disponible separado de la consulta de administración) y PedidoServicio (vista previa con precios vigentes sin guardar, confirmación que revalida cliente, cadena única, cantidades, disponibilidad y precios aceptados, historial por cliente y detalle por pedido).
+    - Los servicios verificados con repositorios simulados reproducen el caso de cierre: dos combos de $3.200 y una limonada de $900 suman $7.300, y se rechazan cliente inexistente, carrito mixto, ítem desactivado, cantidad no positiva y precio cambiado.
+    - Pendiente para completar la Etapa 3: el proyecto de pruebas unitarias de servicios (dotnet test con repositorios simulados). La Etapa 4 (endpoints) todavía no se implementó.
