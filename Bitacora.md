@@ -23,3 +23,8 @@ Bitácora de Desarrollo – Proyecto McKingYa
     - Inicializar el repositorio del equipo en GitHub y definir la estructura de carpetas (src/, sql/).
     - Configurar la solución .NET 10 respetando la arquitectura en capas (Web API -> Servicios -> Persistencia).
 
+    Fecha: 14/12/2026
+
+    Objetivos de la jornada:
+
+       Se desarrolló la base de datos del proyecto McKingYa en MySQL, incluyendo la creación de tablas, relaciones, procedimientos almacenados, vistas y datos de prueba, garantizando la integridad y consistencia de la información.
